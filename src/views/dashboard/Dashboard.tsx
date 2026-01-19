@@ -11,6 +11,7 @@ import {
   Typography,
   useTheme,
 } from "@mui/material";
+import Container from "@mui/material/Container";
 import IconButton from "@mui/material/IconButton";
 import SearchBar from "../../components/text/SearchText";
 import { useAppDispatch, useAppSelector } from "../../store/hooks";
@@ -48,6 +49,18 @@ const Dashboard = () => {
 
   return (
     <Box>
+      {/* Hero Section */}
+      <Box sx={{ backgroundColor: "#173039", color: "white", py: 6 }}>
+        <Container maxWidth="lg">
+          <Typography variant="h2" align="center" sx={{ mb: 2 }}>
+            YAMTOKEN Dashboard
+          </Typography>
+          <Typography variant="h6" align="center" sx={{ mb: 4 }}>
+            Manage your DeFi portfolio, explore offers, and track your investments.
+          </Typography>
+        </Container>
+      </Box>
+
       <Box sx={{ background: "linear-gradient(to bottom, #173039, #00b4c9)" }}>
         <Box
           sx={{
@@ -155,7 +168,7 @@ const Dashboard = () => {
             Exchange
           </Button>
         </Box>
-        <Box sx={{ overflow: "auto", width: { sm: "100%" } }}>
+        <Box sx={{ width: { sm: "100%" }, maxHeight: "600px", overflowY: "auto", overflowX: "auto" }}>
           <Table
             aria-label="simple table"
             sx={{
@@ -163,21 +176,28 @@ const Dashboard = () => {
               whiteSpace: "nowrap",
               borderRadius: "8px",
               border: "2px solid #00dbe3",
+              "& .MuiTableCell-root": {
+                padding: "12px 8px",
+                borderBottom: "1px solid #e0e0e0",
+              },
+              "& .MuiTableHead-root .MuiTableCell-root": {
+                backgroundColor: "#00dbe3",
+                color: "white",
+                fontWeight: "bold",
+              },
+              "& .MuiTableRow-root:hover": {
+                backgroundColor: "#f5f5f5",
+              },
             }}
           >
-            <TableHead sx={{ background: "#f3f3f3" }}>
+            <TableHead>
               <TableRow
                 sx={{
                   "& th": {
-                    padding: "0px 5px",
-                    borderRight: "2px solid #00dbe3",
-                  },
-                  "& th:first-child": {
-                    borderTopLeftRadius: "8px",
+                    borderRight: "1px solid #e0e0e0",
                   },
                   "& th:last-child": {
                     borderRight: "0px",
-                    borderTopRightRadius: "8px",
                   },
                 }}
               >
@@ -225,8 +245,7 @@ const Dashboard = () => {
                 sx={{
                   cursor: "pointer",
                   "& td": {
-                    padding: "0px 5px",
-                    borderRight: "2px solid #00dbe3",
+                    borderRight: "1px solid #e0e0e0",
                   },
                   "& td:last-child": { borderRight: "0px" },
                 }}
@@ -292,8 +311,7 @@ const Dashboard = () => {
                 sx={{
                   cursor: "pointer",
                   "& td": {
-                    padding: "0px 5px",
-                    borderRight: "2px solid #00dbe3",
+                    borderRight: "1px solid #e0e0e0",
                   },
                   "& td:last-child": { borderRight: "0px" },
                 }}
@@ -327,6 +345,138 @@ const Dashboard = () => {
                 </TableCell>
                 <TableCell align="center">
                   <Text2>12.28838</Text2>
+                </TableCell>
+                <TableCell align="center">
+                  <IconButton
+                    aria-label="delete"
+                    onClick={(event: any) => {
+                      event.stopPropagation();
+                    }}
+                  >
+                    <ShoppingCartOutlinedIcon
+                      sx={{ fontSize: "24px", color: "#00dbe3" }}
+                    />
+                  </IconButton>
+                </TableCell>
+                <TableCell align="center">
+                  <IconButton
+                    aria-label="delete"
+                    onClick={(event: any) => {
+                      event.stopPropagation();
+                      handleDetail();
+                    }}
+                  >
+                    <RemoveRedEyeOutlinedIcon
+                      sx={{ fontSize: "24px", color: "#00dbe3" }}
+                    />
+                  </IconButton>
+                </TableCell>
+              </TableRow>
+              <TableRow
+                hover
+                sx={{
+                  cursor: "pointer",
+                  "& td": {
+                    borderRight: "1px solid #e0e0e0",
+                  },
+                  "& td:last-child": { borderRight: "0px" },
+                }}
+              >
+                <TableCell align="center">
+                  <Text2>372</Text2>
+                </TableCell>
+                <TableCell>
+                  <Text2>Token 2</Text2>
+                </TableCell>
+                <TableCell>
+                  <Text2>ETH</Text2>
+                </TableCell>
+                <TableCell align="center">
+                  <Text2>8%</Text2>
+                </TableCell>
+                <TableCell align="center">
+                  <Text2>10%</Text2>
+                </TableCell>
+                <TableCell align="center">
+                  <Text2>15%</Text2>
+                </TableCell>
+                <TableCell align="center">
+                  <Text2>$3200</Text2>
+                </TableCell>
+                <TableCell align="center">
+                  <Text2>$3500</Text2>
+                </TableCell>
+                <TableCell align="center">
+                  <Text2>$9.38%</Text2>
+                </TableCell>
+                <TableCell align="center">
+                  <Text2>0.5</Text2>
+                </TableCell>
+                <TableCell align="center">
+                  <IconButton
+                    aria-label="delete"
+                    onClick={(event: any) => {
+                      event.stopPropagation();
+                    }}
+                  >
+                    <ShoppingCartOutlinedIcon
+                      sx={{ fontSize: "24px", color: "#00dbe3" }}
+                    />
+                  </IconButton>
+                </TableCell>
+                <TableCell align="center">
+                  <IconButton
+                    aria-label="delete"
+                    onClick={(event: any) => {
+                      event.stopPropagation();
+                      handleDetail();
+                    }}
+                  >
+                    <RemoveRedEyeOutlinedIcon
+                      sx={{ fontSize: "24px", color: "#00dbe3" }}
+                    />
+                  </IconButton>
+                </TableCell>
+              </TableRow>
+              <TableRow
+                hover
+                sx={{
+                  cursor: "pointer",
+                  "& td": {
+                    borderRight: "1px solid #e0e0e0",
+                  },
+                  "& td:last-child": { borderRight: "0px" },
+                }}
+              >
+                <TableCell align="center">
+                  <Text2>373</Text2>
+                </TableCell>
+                <TableCell>
+                  <Text2>YAM</Text2>
+                </TableCell>
+                <TableCell>
+                  <Text2>USDT</Text2>
+                </TableCell>
+                <TableCell align="center">
+                  <Text2>12%</Text2>
+                </TableCell>
+                <TableCell align="center">
+                  <Text2>14%</Text2>
+                </TableCell>
+                <TableCell align="center">
+                  <Text2>25%</Text2>
+                </TableCell>
+                <TableCell align="center">
+                  <Text2>$1.50</Text2>
+                </TableCell>
+                <TableCell align="center">
+                  <Text2>$1.80</Text2>
+                </TableCell>
+                <TableCell align="center">
+                  <Text2>$20%</Text2>
+                </TableCell>
+                <TableCell align="center">
+                  <Text2>1000</Text2>
                 </TableCell>
                 <TableCell align="center">
                   <IconButton
