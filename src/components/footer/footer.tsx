@@ -1,5 +1,5 @@
 import React, { FC } from "react";
-import { Box, useTheme } from "@mui/material";
+import { Box, Typography, useTheme } from "@mui/material";
 import Container from "@mui/material/Container";
 import { FooterLogo } from "../logo/FooterLogo";
 
@@ -16,7 +16,8 @@ const Footer: FC = () => {
             textAlign: "left",
             display: "flex",
             justifyContent: "space-between",
-            alignItems: "center"
+            alignItems: "center",
+            mb: 2
           }}
         >
           <FooterLogo />
@@ -37,6 +38,11 @@ const Footer: FC = () => {
           >
             HELP
           </Box>
+        </Box>
+        <Box sx={{ textAlign: "center", color: "white" }}>
+          <Typography variant="body2">
+            Contact us: support@yamtoken.com | YAMTOKEN Inc.
+          </Typography>
         </Box>
       </Container>
     </Box>

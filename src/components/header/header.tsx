@@ -2,27 +2,16 @@ import React, { FC, useState } from "react";
 import Box from "@mui/material/Box";
 import Container from "@mui/material/Container";
 import IconButton from "@mui/material/IconButton";
+import Typography from "@mui/material/Typography";
 import useMediaQuery from "@mui/material/useMediaQuery";
 import { Navigation } from "../navigation";
-import { useTheme, useThemeProps } from "@mui/material/styles";
+import { useTheme } from "@mui/material/styles";
 import { Menu, Close } from "@mui/icons-material";
 import { Logo } from "../logo/logo";
-import { useAppDispatch, useAppSelector } from "../../store/hooks";
-import { selectLoginUser } from "../../store/auth/selectors";
-import { useNavigate } from "react-router-dom";
-import { styled } from "@mui/material/styles";
-
-const StyledLogoLeaked = styled("img")({
-  marginLeft: "20px",
-  width: "200px"
-});
 
 const Header: FC = () => {
   const [visibleMenu, setVisibleMenu] = useState<boolean>(false);
   const { breakpoints } = useTheme();
-  const dispatch = useAppDispatch();
-  const username = useAppSelector(selectLoginUser);
-  const navigate = useNavigate();
 
   const matchMobileView = useMediaQuery(breakpoints.down("lg"));
   return (
@@ -43,7 +32,12 @@ const Header: FC = () => {
             justifyContent: "space-between"
           }}
         >
-          <Logo />
+          <Box sx={{ display: "flex", alignItems: "center" }}>
+            <Logo />
+            <Typography variant="h6" sx={{ ml: 2, color: "white" }}>
+              YAMTOKEN
+            </Typography>
+          </Box>
           <Box sx={{ ml: "auto", display: { md: "inline-flex", lg: "none" } }}>
             <IconButton onClick={() => setVisibleMenu(!visibleMenu)}>
               <Menu />

@@ -3,6 +3,7 @@ import { Navigate } from "react-router-dom";
 import Loadable from "../components/loadable/Loadable";
 
 const Layout = Loadable(lazy(() => import("../components/layout/Layout")));
+const Landing = Loadable(lazy(() => import("../views/landing/Landing")));
 const Dashboard = Loadable(lazy(() => import("../views/dashboard/Dashboard")));
 const Sell = Loadable(lazy(() => import("../views/sell/Sell")));
 const Login = Loadable(lazy(() => import("../views/login/Login")));
@@ -15,7 +16,7 @@ const Router = [
     path: "/",
     element: <Layout />,
     children: [
-      { path: "/", element: <Navigate to="/dashboard" /> },
+      { path: "/", element: <Landing /> },
       { path: "/dashboard", exact: true, element: <Dashboard /> },
       { path: "/sell", exact: true, element: <Sell /> },
       { path: "/login", exact: true, element: <Login /> },
